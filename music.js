@@ -154,7 +154,9 @@ const audio = new Audio(); audio.preload = 'auto';
 audio.addEventListener('play', () => setPlaying(true));
 audio.addEventListener('pause', () => setPlaying(false));
 audio.addEventListener('ended', () => { setPlaying(false); next(); });
-audio.addEventListener('error', () => { if (TRACKS[cur].file) next(); });
+// 음원 파일을 못 찾으면 그 곡은 유튜브로 대신 재생
+const noFile = new Set();
+audio.addEventListener('error', () => { const i = cur; if (!TRACKS[i].file || noFile.has(i)) return; noFile.add(i); useFile = false; loaded = -1; play(i); });
 let useFile = false;
 /* 유튜브/음원 어느 쪽이든 같은 방식으로 다루기 */
 const P = {
@@ -170,7 +172,7 @@ const P = {
 /* ── 재생 ── */
 function setPlaying(p){ playing = p; stage.classList.toggle('playing', p); col.classList.toggle('paused', !p); cancelAnimationFrame(raf); if (p) loop(); }
 function play(i){
-  if (TRACKS[i].file){
+  if (TRACKS[i].file && !noFile.has(i)){
     if (!useFile && player && player.pauseVideo) player.pauseVideo();
     useFile = true;
     if (loaded !== i){ loaded = i; audio.src = encodeURI(TRACKS[i].file); }
