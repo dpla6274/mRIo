@@ -1,3 +1,5 @@
+/* 메인에서 올라오는 신문(미리보기)일 때는 무거운 인쇄 질감 필터를 끔 → 올라오는 애니메이션이 부드럽게 */
+if (window !== window.top || /[?&]sheet=1/.test(location.search)) document.documentElement.classList.add('sheet');
 /* ═══════════════════════════════════════════════════════════
    🎵 음악 설정 — 여기만 고치면 됩니다
    - youtube: 유튜브 주소를 그대로 붙여넣기 (watch?v=, youtu.be/, shorts/ 모두 가능, &t=30s 시작 시간도 인식)

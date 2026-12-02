@@ -209,3 +209,7 @@ html.m body{display:block;background:var(--paper)}
 .m #page-3::before{margin-top:16px}
 .m .page + .page::after{content:"— FIN —";display:block;margin:40px 0 0;text-align:center;font:700 12px/1 var(--mono);letter-spacing:.3em;color:var(--ink)}
 .m .grain,.m .specks{position:absolute;inset:0;height:auto}
+
+/* 메인에서 올라오는 미리보기용: 필터·질감 끄기 (실제 페이지로 넘어오면 다시 켜짐) */
+.sheet .ink{filter:none!important}
+.sheet .specks{display:none}

@@ -112,7 +112,7 @@ function preparePress(){
   if(pressSheet)return;
   pressSheet=document.createElement('div');
   pressSheet.className='press-sheet';
-  pressSheet.innerHTML='<iframe src="news.html" title="" tabindex="-1" aria-hidden="true"></iframe>';
+  pressSheet.innerHTML='<iframe src="news.html?sheet=1" title="" tabindex="-1" aria-hidden="true"></iframe>';
   pressSheet.firstChild.addEventListener('load',()=>{pressReady=true;},{once:true});
   document.body.appendChild(pressSheet);   // display:none 상태로 불러만 둠 → 화면에 그리지 않아 가벼움
 }
